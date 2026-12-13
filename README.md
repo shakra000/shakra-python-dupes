@@ -2,13 +2,23 @@
 
 > **بالعربية:** أداة بايثون تجد الملفات المكرّرة في أي مجلد وتخبرك كم مساحة تحرّرها، ولا تحذف شيئاً إلا بأمر منك.
 
+**Try it in your browser, nothing to install:** https://shakra000.github.io/shakra-python-dupes/
+
 Find the duplicate files eating your disk, and get the space back. Standard library only, no install, no dependencies.
+
+There are two versions of the same idea: a command-line tool (`dupes.py`, below) and a web page you can open right now. Both use the same rule, find files whose bytes match, keep the oldest copy, and show the biggest waste first.
 
 ## Why
 
 Your Downloads folder ends up with `beach-sunset.jpg`, `beach-sunset (1).jpg`, and the same photo again from WhatsApp. Same picture, three times, and you only notice when the disk is full.
 
 `dupes` walks a folder, finds files with identical content, shows you which copy it would keep, and how much space the extra copies waste. It is read-only until you ask it to delete, and then it asks you first.
+
+## In the browser
+
+Open https://shakra000.github.io/shakra-python-dupes/ and drop a folder, or pick files on a phone. It lists the duplicate groups with the space they waste, biggest first, and marks the oldest copy in each group as the one to keep.
+
+The page reads your files inside the browser tab. Nothing is uploaded to a server, there is no account, and nothing is deleted, so it is safe to try on a folder you care about. A "Try it with sample files" button shows what the result looks like before you pick anything.
 
 ## Use it
 

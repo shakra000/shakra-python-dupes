@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find duplicate files · Shakra</title>
+<meta name="description" content="Drop a folder and see which files are identical, how much space the extra copies waste, and which copy to keep. Runs entirely in your browser, nothing is uploaded.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="wordmark" href="https://github.com/shakra000/shakra-python-dupes">
+    <span class="mark">SHAKRA</span><span class="slash">/</span>
+  </a>
+  <p class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</p>
+</header>
+
+<main>
+  <h1>Find the duplicate files</h1>
+  <p class="lede">Drop a folder and see which files are identical, how much space the extra copies cost you, and which copy is the one to keep. The files are read here, in your browser. Nothing is uploaded, and nothing is deleted.</p>
+
+  <section class="card">
+    <div id="dropzone" class="dropzone">
+      <p class="drop-title">Drop a folder here</p>
+      <p class="drop-sub">or</p>
+      <div class="buttons">
+        <button type="button" id="pick-folder" class="primary">Choose a folder</button>
+        <button type="button" id="pick-files" class="ghost">Choose files</button>
+      </div>
+      <p class="drop-hint">On a phone, tap Choose files and pick from Photos or Files.</p>
+    </div>
+    <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+    <input id="files-input" type="file" multiple hidden>
+
+    <div class="controls">
+      <span class="control-label">Ignore files smaller than</span>
+      <div class="chips" id="min-size">
+        <button type="button" class="chip" data-size="0">Nothing</button>
+        <button type="button" class="chip is-on" data-size="1024">1 KB</button>
+        <button type="button" class="chip" data-size="102400">100 KB</button>
+        <button type="button" class="chip" data-size="1048576">1 MB</button>
+      </div>
+      <button type="button" id="reset" class="ghost small">Start over</button>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status">No files yet.</p>
+
+  <section id="results" class="results" hidden>
+    <div class="card summary-card">
+      <p id="summary" class="summary"></p>
+      <p id="summary-detail" class="summary-detail"></p>
+    </div>
+    <div id="groups" class="groups"></div>
+    <p id="more" class="more" hidden></p>
+  </section>
+
+  <p class="note">Two files count as the same when every byte matches, so a re-saved photo or a re-exported PDF is correctly left alone. The oldest copy in each group is the one marked keep.</p>
+</main>
+
+<footer>
+  <p>Also a command-line tool: <code>dupes.py</code> in <a href="https://github.com/shakra000/shakra-python-dupes">this repository</a> · Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No tracking, no network calls.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

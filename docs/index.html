@@ -63,9 +63,22 @@
 </main>
 
 <footer>
-  <p>Also a command-line tool: <code>dupes.py</code> in <a href="https://github.com/shakra000/shakra-python-dupes">this repository</a> · Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No tracking, no network calls.</p>
+  <p>Also a command-line tool: <code>dupes.py</code> in <a href="https://github.com/shakra000/shakra-python-dupes">this repository</a> · Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.</p>
 </footer>
 
 <script src="app.js"></script>
+
+<script>
+/* Visit counter: one number per page, no cookies, no personal data.
+   It only asks a small public counter service for this page's count. */
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-python-dupes", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>

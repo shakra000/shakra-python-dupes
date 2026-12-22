@@ -1,4 +1,8 @@
-# dupes
+# dupes — find duplicate files
+
+Find duplicate files in a folder and see how much space you would get back. Nothing is deleted without your say.
+
+Live page: **https://shakra000.github.io/shakra-python-dupes/**
 
 > **بالعربية:** أداة بايثون تجد الملفات المكرّرة في أي مجلد وتخبرك كم مساحة تحرّرها، ولا تحذف شيئاً إلا بأمر منك.
 
